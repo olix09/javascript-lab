@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Name form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 680px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    form {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    input {
+      padding: 6px 10px;
+      font-size: 15px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+    }
+    button {
+      padding: 8px 16px;
+      font-size: 15px;
+      background-color: #111827;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    #greeting {
+      display: inline-block;
+      margin-top: 16px;
+      font-weight: bold;
+      padding: 6px 12px;
+      border-radius: 4px;
+    }
+    #greeting.shown {
+      background-color: #fef3c7;
+    }
+  </style>
+</head>
+<body>
+  <h1>Name form</h1>
+  <form id="nameForm">
+    <label for="firstName">First name:</label>
+    <input type="text" id="firstName" name="firstName">
+
+    <label for="lastName">Last name:</label>
+    <input type="text" id="lastName" name="lastName">
+
+    <button type="submit">Submit</button>
+  </form>
+  <p id="greeting"></p>
+
+  <script>
+    function showGreeting(event) {
+      event.preventDefault();
+      const firstName = document.getElementById("firstName").value.trim();
+      const lastName = document.getElementById("lastName").value.trim();
+      const greetingEl = document.getElementById("greeting");
+
+      if (!firstName && !lastName) {
+        greetingEl.textContent = "Please enter your first and last name.";
+        greetingEl.classList.add("shown");
+        return;
+      }
+
+      const fullName = [firstName, lastName].filter(Boolean).join(" ");
+      greetingEl.textContent = "Hello, " + fullName;
+      greetingEl.classList.add("shown");
+    }
+
+    document.getElementById("nameForm").addEventListener("submit", showGreeting);
+  </script>
+</body>
+</html>

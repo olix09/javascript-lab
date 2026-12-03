@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 720px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    input {
+      padding: 6px 10px;
+      font-size: 15px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+    }
+    #markInput {
+      width: 80px;
+    }
+    button {
+      padding: 8px 16px;
+      font-size: 15px;
+      background-color: #111827;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    #result {
+      display: inline-block;
+      padding: 6px 12px;
+      font-weight: bold;
+      border-radius: 4px;
+    }
+    #result.shown {
+      background-color: #fef3c7;
+    }
+  </style>
+</head>
+<body>
+  <h1>Grade calculator</h1>
+  <div class="controls">
+    <label for="nameInput">Name:</label>
+    <input type="text" id="nameInput">
+
+    <label for="markInput">Mark:</label>
+    <input type="number" id="markInput">
+
+    <button type="button" id="gradeBtn">Get grade</button>
+    <span id="result"></span>
+  </div>
+
+  <script>
+    function getGrade() {
+      const name = document.getElementById("nameInput").value.trim();
+      const rawMark = document.getElementById("markInput").value.trim();
+      const resultEl = document.getElementById("result");
+      const mark = Number(rawMark);
+
+      if (!name) {
+        resultEl.textContent = "Please enter a student name.";
+        resultEl.classList.add("shown");
+        return;
+      }
+
+      if (rawMark === "" || Number.isNaN(mark) || mark < 0 || mark > 100) {
+        resultEl.textContent = "Mark must be between 0 and 100.";
+        resultEl.classList.add("shown");
+        return;
+      }
+
+      let grade;
+      if (mark >= 90) {
+        grade = "A";
+      } else if (mark >= 80) {
+        grade = "B";
+      } else if (mark >= 70) {
+        grade = "C";
+      } else if (mark >= 60) {
+        grade = "D";
+      } else {
+        grade = "F";
+      }
+
+      resultEl.textContent = name + ": " + mark + " → " + grade;
+      resultEl.classList.add("shown");
+    }
+
+    document.getElementById("gradeBtn").addEventListener("click", getGrade);
+  </script>
+</body>
+</html>

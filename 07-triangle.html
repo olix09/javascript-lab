@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Star triangle</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    input {
+      width: 80px;
+      padding: 6px 10px;
+      font-size: 15px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+    }
+    button {
+      padding: 8px 16px;
+      font-size: 15px;
+      background-color: #111827;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    #triangle {
+      font-family: monospace;
+      font-size: 18px;
+      line-height: 1.4;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Star triangle</h1>
+  <div class="controls">
+    <label for="rowsInput">Rows:</label>
+    <input type="number" id="rowsInput" min="1">
+    <button type="button" id="drawBtn">Draw</button>
+  </div>
+  <pre id="triangle"></pre>
+
+  <script>
+    function drawTriangle() {
+      const rawRows = document.getElementById("rowsInput").value.trim();
+      const rows = Number(rawRows);
+      const output = document.getElementById("triangle");
+
+      if (rawRows === "" || !Number.isInteger(rows) || rows <= 0) {
+        output.textContent = "Please enter a positive whole number of rows.";
+        return;
+      }
+
+      const lines = [];
+      for (let i = 1; i <= rows; i++) {
+        lines.push("*".repeat(i));
+      }
+      output.textContent = lines.join("\n");
+    }
+
+    document.getElementById("drawBtn").addEventListener("click", drawTriangle);
+  </script>
+</body>
+</html>

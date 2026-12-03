@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add to an array</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    input {
+      padding: 6px 10px;
+      font-size: 15px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+    }
+    button {
+      padding: 8px 16px;
+      font-size: 15px;
+      background-color: #111827;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    #output {
+      font-family: monospace;
+      font-size: 16px;
+      line-height: 1.6;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Add to an array</h1>
+  <div class="controls">
+    <input type="text" id="valueInput">
+    <button type="button" id="addBtn">Add</button>
+    <button type="button" id="displayBtn">Display</button>
+  </div>
+  <div id="output"></div>
+
+  <script>
+    const items = [];
+    const valueInput = document.getElementById("valueInput");
+    const output = document.getElementById("output");
+
+    function addItem() {
+      const value = valueInput.value.trim();
+      if (value === "") {
+        return;
+      }
+      items.push(value);
+      valueInput.value = "";
+      valueInput.focus();
+    }
+
+    function displayItems() {
+      output.textContent = "";
+      if (items.length === 0) {
+        output.textContent = "Array is empty.";
+        return;
+      }
+      for (let i = 0; i < items.length; i++) {
+        const line = document.createElement("div");
+        line.textContent = "Element " + i + " = " + items[i];
+        output.appendChild(line);
+      }
+    }
+
+    document.getElementById("addBtn").addEventListener("click", addItem);
+    document.getElementById("displayBtn").addEventListener("click", displayItems);
+  </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sum of multiples</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .result {
+      font-size: 18px;
+      margin-top: 16px;
+    }
+    #total {
+      font-weight: bold;
+      background-color: #fef3c7;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Sum of multiples</h1>
+  <p class="result">
+    Sum of multiples of 3 or 5 below 1000: <span id="total"></span>
+  </p>
+
+  <script>
+    let sum = 0;
+    for (let i = 1; i < 1000; i++) {
+      if (i % 3 === 0 || i % 5 === 0) {
+        sum += i;
+      }
+    }
+    document.getElementById("total").textContent = sum;
+  </script>
+</body>
+</html>

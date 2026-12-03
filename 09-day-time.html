@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day and time</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.8;
+    }
+    p {
+      font-size: 18px;
+      margin: 6px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Day and time</h1>
+  <p id="dayLine"></p>
+  <p id="timeLine"></p>
+
+  <script>
+    function updateDayAndTime() {
+      const days = [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ];
+      const now = new Date();
+      const dayName = days[now.getDay()];
+
+      const hours24 = now.getHours();
+      const ampm = hours24 >= 12 ? "PM" : "AM";
+      const hours12 = hours24 % 12 || 12;
+      const minutes = String(now.getMinutes()).padStart(2, "0");
+      const seconds = String(now.getSeconds()).padStart(2, "0");
+
+      document.getElementById("dayLine").textContent = "Today is: " + dayName + ".";
+      document.getElementById("timeLine").textContent =
+        "Current time is: " + hours12 + " " + ampm + " : " + minutes + " : " + seconds;
+    }
+
+    updateDayAndTime();
+    setInterval(updateDayAndTime, 1000);
+  </script>
+</body>
+</html>
